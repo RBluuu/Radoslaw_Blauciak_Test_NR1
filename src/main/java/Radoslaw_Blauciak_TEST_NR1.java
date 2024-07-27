@@ -9,12 +9,12 @@ public class Radoslaw_Blauciak_TEST_NR1 {
         //wypisz wszystkie liczby 3 cyfrowe ktorych suma cyfr dziesiatek i setek jest rowna cyfrze jednosci. np: 314 bo 3+1=4
         System.out.println("Zadanie 01:");
         for (int i = 100; i <= 999; i++) {
-            if (i % 10 == (( i / 100) + (( i % 100) / 10))) {
+            if (i % 10 == ((i / 100) + ((i % 100) / 10))) {
                 System.out.print(i + " ");
             }
         }
 
-        System.out.println( );
+        System.out.println();
 
         //Zadanie 02:
         //dla każdej liczby dwucyfrowej wypisz jej ilosc dzielników.
@@ -39,12 +39,39 @@ public class Radoslaw_Blauciak_TEST_NR1 {
         - wypisz ile jest palindromów wśród napisów.
         (palindrom to taki wyraz czytany od tyłu jest taki sam jak czytany od przodu np: kajak) [podczas porownania ignoruj wielkosc liter]
         słowa: Radek Ola Rower Kajak Myjnia Niebo Deszcz Koparka Komputer Chlopiec Programista
+
+        za co mozna niezaliczyc testu:
+        - za liczenie mediany w pętli
+        - za brak weryfikacji czy wprowadzone w zadaniu 3 napisy są różne.
+
+        //jak wczytac slowo po slowie
+        //jak sprawdzicz czy takie slowo juz zostalo kiedys wpisane
          */
 
         System.out.println("Zadanie 03:");
         System.out.println("Podaj 10 ROZNYCH wyrazow:");
         Scanner scanner = new Scanner(System.in);
-        String[] wyrazy = scanner.nextLine().split(" ");
+        String[] wyrazy = new String[3];
+        int iloscWyrazow = 3;
+        for (int i = 0; i < iloscWyrazow; i++) {
+            //zanim zapiszemy do tablicy chcemy sprawdzic czy ten wyraz juz tam jest
+            boolean czyMamyPowtorki = true;
+            String wyraz = "";
+            powtorz:
+            while (czyMamyPowtorki) {
+                wyraz = scanner.nextLine();
+                for (String s : wyrazy) {
+                    if (s != null && s.equals(wyraz)) {
+                        System.out.println("Wpisalej juz taki wyraz, wpisz jeszcze raz");
+                        break powtorz;
+                    }
+                }
+                czyMamyPowtorki = false;
+            }
+            wyrazy[i] = wyraz;
+        }
+
+        System.out.println(Arrays.toString(wyrazy));
         String najdluzszyWyraz = wyrazy[0];
         String najkrotszyWyraz = wyrazy[0];
         int palidromy = 0;
@@ -57,7 +84,7 @@ public class Radoslaw_Blauciak_TEST_NR1 {
                 najkrotszyWyraz = wyraz;
             }
             System.out.print(palidrom(wyraz) + " ");
-            if (palidrom(wyraz) == true) {
+            if (palidrom(wyraz)) {
                 palidromy++;
             }
         }
@@ -95,10 +122,11 @@ public class Radoslaw_Blauciak_TEST_NR1 {
         }
         System.out.println("Liczba z najwieszka iloscia dzielnikow to = " + maxIloscDzielnikow);
 
-        for (int wszystkieLiczby = 0; wszystkieLiczby <= liczby.length; wszystkieLiczby++) {
+        for (int wszystkieLiczby = 0; wszystkieLiczby < liczby.length; wszystkieLiczby++) {
             int sumaDzielnikowLiczby = 0;
 
             for (int tylkoPierwsze = 0; tylkoPierwsze == liczby.length; tylkoPierwsze++) {
+                System.out.println("!!!!!!!!!!!!!!!!!");
                 if (sumaDzielnikowLiczby == 2) {
                     sumaDzielnikowLiczby = liczby.length;
                 }
